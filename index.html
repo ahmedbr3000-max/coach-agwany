@@ -1,0 +1,2369 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>كابتن محمد عجواني | هندسة الأداء البدني والتأهيل الطبي الرياضي</title>
+  <meta
+    name="description"
+    content="الموقع الرسمي لكابتن محمد عجواني — مدرب محترف وأخصائي التغذية واللياقة البدنية والتأهيل الطبي الرياضي في مصر الجديدة، القاهرة. خريطة تفاعلية للتأهيل، مختبر السعرات والماكروز، ومتابعة أونلاين وشخصية."
+  />
+
+  <!-- Open Graph لمشاركة الرابط بشكل احترافي على واتساب وإنستجرام -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ar_EG" />
+  <meta property="og:title" content="كابتن محمد عجواني | أداء بدني • تغذية • تأهيل طبي رياضي" />
+  <meta
+    property="og:description"
+    content="حدد هدفك أو موضع إصابتك على خريطة الجسم التفاعلية، احسب احتياجك الغذائي الدقيق، وابدأ خطتك المخصصة مع كابتن محمد عجواني."
+  />
+
+  <!-- Favicon SVG -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%2308090C'/%3E%3Cpath d='M12 34h10l6-16 8 30 6-14h10' fill='none' stroke='%23FF3B1D' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='52' cy='34' r='3.5' fill='%2322D3EE'/%3E%3C/svg%3E"
+  />
+
+  <!-- خطوط هندسية رياضية مختلفة تماماً عن كل المشاريع السابقة (Rubik + IBM Plex Sans Arabic) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Rubik:wght@600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --bg-void: #08090C;
+      --bg-panel: #10131A;
+      --bg-panel-2: #161B24;
+      --bg-bone: #F3EFE7;
+      --bg-bone-card: #FFFFFF;
+      --signal: #FF3B1D;
+      --signal-glow: rgba(255, 59, 29, 0.34);
+      --signal-soft: rgba(255, 59, 29, 0.12);
+      --cyan: #22D3EE;
+      --cyan-soft: rgba(34, 211, 238, 0.14);
+      --wa: #16A34A;
+      --wa-hover: #15803D;
+      --ink-light: #F8FAFC;
+      --ink-muted: #94A3B8;
+      --ink-dark: #0E1015;
+      --ink-dark-muted: #4B5563;
+      --line-dark: rgba(248, 250, 252, 0.11);
+      --line-light: #DDD6C8;
+      --radius-sm: 12px;
+      --radius-md: 20px;
+      --radius-lg: 28px;
+      --radius-pill: 999px;
+      --font-display: 'Rubik', 'Segoe UI', Tahoma, sans-serif;
+      --font-body: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+      --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --shadow-dark: 0 24px 60px rgba(0, 0, 0, 0.55);
+      --shadow-light: 0 18px 40px rgba(14, 16, 21, 0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+      overflow-x: clip;
+      background-color: var(--bg-void);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-body);
+      background-color: var(--bg-void);
+      color: var(--ink-light);
+      line-height: 1.72;
+      text-align: start;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      margin-block-start: 0;
+      line-height: 1.15;
+    }
+
+    p { margin-block-start: 0; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; font-size: 1rem; }
+    svg, canvas { display: block; max-width: 100%; }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin-inline: auto;
+      padding-inline: 1.15rem;
+    }
+
+    /* شريط التنقل العائم (Floating Glass Capsule Nav — مختلف تماماً عن الهيدر التقليدي) */
+    .dock-wrap {
+      position: fixed;
+      inset-block-start: 0.9rem;
+      inset-inline: 0;
+      z-index: 150;
+      padding-inline: 1rem;
+      pointer-events: none;
+    }
+
+    .dock-nav {
+      pointer-events: auto;
+      max-width: 980px;
+      margin-inline: auto;
+      min-height: 60px;
+      padding-block: 0.45rem;
+      padding-inline: 0.65rem 0.9rem;
+      border-radius: var(--radius-pill);
+      background: rgba(16, 19, 26, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 14px 38px rgba(0, 0, 0, 0.48);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .dock-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      min-height: 44px;
+    }
+
+    .dock-pulse-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--signal), #FF6B4A);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 0 18px var(--signal-glow);
+    }
+
+    .dock-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.96rem;
+      color: #FFFFFF;
+      line-height: 1.15;
+    }
+
+    .dock-sub {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--cyan);
+      font-weight: 600;
+    }
+
+    .dock-links {
+      display: none;
+      align-items: center;
+      gap: 0.2rem;
+    }
+
+    .dock-links a {
+      padding-block: 0.45rem;
+      padding-inline: 0.85rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #CBD5E1;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .dock-links a:hover {
+      background-color: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+    }
+
+    .dock-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .dock-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding-inline: 1.05rem;
+      border-radius: var(--radius-pill);
+      background-color: var(--signal);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.84rem;
+      transition: transform 0.2s var(--ease-expo), background-color 0.2s ease;
+    }
+    .dock-cta:hover { transform: scale(1.03); background-color: #FF5438; }
+
+    .dock-burger {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.05);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .dock-drawer {
+      display: none;
+      pointer-events: auto;
+      max-width: 980px;
+      margin: 0.5rem auto 0;
+      padding: 1rem;
+      border-radius: var(--radius-md);
+      background: rgba(16, 19, 26, 0.96);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: var(--shadow-dark);
+    }
+
+    .dock-drawer.is-open { display: block; animation: dropIn 0.28s var(--ease-expo); }
+    @keyframes dropIn {
+      from { opacity: 0; transform: translateY(-10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .drawer-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.3rem; }
+    .drawer-list a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 46px;
+      padding-inline: 0.9rem;
+      border-radius: 12px;
+      font-weight: 600;
+      color: #E2E8F0;
+    }
+    .drawer-list a:hover { background: rgba(255, 59, 29, 0.14); color: #FFFFFF; }
+
+    /* الأزرار العامة */
+    .btn {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      min-height: 50px;
+      padding-block: 0.8rem;
+      padding-inline: 1.55rem;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.28s var(--ease-expo), box-shadow 0.25s ease,
+        background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+
+    .btn-signal {
+      background: linear-gradient(135deg, #FF4B2B 0%, #E0280E 100%);
+      color: #FFFFFF;
+      box-shadow: 0 10px 28px var(--signal-glow);
+    }
+    .btn-signal:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(255, 59, 29, 0.48);
+    }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.2);
+      color: #FFFFFF;
+      backdrop-filter: blur(8px);
+    }
+    .btn-glass:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      transform: translateY(-2px);
+    }
+
+    .btn-dark {
+      background-color: var(--ink-dark);
+      color: #FFFFFF;
+    }
+    .btn-dark:hover { background-color: #1F2430; transform: translateY(-2px); }
+
+    .btn-wa {
+      background: linear-gradient(135deg, #22C55E 0%, #15803D 100%);
+      color: #FFFFFF;
+      box-shadow: 0 10px 28px rgba(22, 163, 74, 0.34);
+    }
+    .btn-wa:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(22, 163, 74, 0.46); }
+
+    /* ============================================================
+       1. CINEMATIC POSTER HERO (Centered Full-Viewport Arena + Reactive Canvas)
+       ============================================================ */
+    .arena-hero {
+      position: relative;
+      min-height: 92svh;
+      display: flex;
+      align-items: center;
+      padding-block: 6.5rem 3.5rem;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 65% 50% at 50% 18%, rgba(255, 59, 29, 0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 45% at 80% 80%, rgba(34, 211, 238, 0.12) 0%, transparent 70%),
+        var(--bg-void);
+    }
+
+    .arena-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-center {
+      position: relative;
+      z-index: 2;
+      max-width: 920px;
+      margin-inline: auto;
+      text-align: center;
+    }
+
+    .telemetry-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding-block: 0.42rem;
+      padding-inline: 1rem;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #E2E8F0;
+      margin-block-end: 1.4rem;
+    }
+
+    .ekg-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background-color: var(--signal);
+      box-shadow: 0 0 0 0 rgba(255, 59, 29, 0.75);
+      animation: ekgPulse 1.8s infinite;
+    }
+
+    @keyframes ekgPulse {
+      0% { box-shadow: 0 0 0 0 rgba(255, 59, 29, 0.75); }
+      70% { box-shadow: 0 0 0 11px rgba(255, 59, 29, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(255, 59, 29, 0); }
+    }
+
+    /* Kinetic Masked Headline Reveal */
+    .poster-title {
+      font-size: clamp(2.25rem, 6.2vw, 4.55rem);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-block-end: 1.25rem;
+    }
+
+    .mask-line {
+      display: block;
+      overflow: hidden;
+      padding-block: 0.06em;
+    }
+
+    .mask-inner {
+      display: inline-block;
+      transform: translateY(115%);
+      animation: riseMask 0.95s var(--ease-expo) forwards;
+    }
+
+    .mask-line:nth-child(2) .mask-inner { animation-delay: 0.14s; }
+    .mask-line:nth-child(3) .mask-inner { animation-delay: 0.28s; }
+
+    @keyframes riseMask {
+      to { transform: translateY(0); }
+    }
+
+    .accent-signal {
+      background: linear-gradient(120deg, #FF6B4A 0%, #FF3B1D 55%, #FF8A65 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .accent-cyan { color: var(--cyan); }
+
+    .poster-sub {
+      font-size: clamp(1.02rem, 1.65vw, 1.2rem);
+      color: var(--ink-muted);
+      max-width: 58ch;
+      margin-inline: auto;
+      margin-block-end: 2rem;
+    }
+
+    .poster-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.9rem;
+      margin-block-end: 2.8rem;
+    }
+
+    /* شريط النبض والمؤشرات الثلاثي (Live Signal Strip) */
+    .signal-ribbon {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+      text-align: start;
+    }
+
+    .ribbon-card {
+      background: rgba(16, 19, 26, 0.72);
+      border: 1px solid var(--line-dark);
+      border-radius: var(--radius-md);
+      padding: 1.15rem 1.25rem;
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      transition: transform 0.3s var(--ease-expo), border-color 0.25s ease;
+    }
+
+    .ribbon-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 59, 29, 0.45);
+    }
+
+    .ribbon-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--signal-soft);
+      border: 1px solid rgba(255, 59, 29, 0.3);
+      color: var(--signal);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .ribbon-icon.is-cyan {
+      background: var(--cyan-soft);
+      border-color: rgba(34, 211, 238, 0.32);
+      color: var(--cyan);
+    }
+
+    .ribbon-card strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      color: #FFFFFF;
+    }
+
+    .ribbon-card span {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    /* ============================================================
+       2. INTERACTIVE BIOMECHANICAL BODY-MAP (Signature Visual Hook)
+       ============================================================ */
+    .section { padding-block: 4.75rem; position: relative; }
+
+    .section-bone {
+      background-color: var(--bg-bone);
+      color: var(--ink-dark);
+    }
+
+    .section-bone p { color: var(--ink-dark-muted); }
+
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.32rem 0.9rem;
+      border-radius: var(--radius-pill);
+      background: var(--signal-soft);
+      color: var(--signal);
+      border: 1px solid rgba(255, 59, 29, 0.28);
+      margin-block-end: 0.85rem;
+    }
+
+    .section-tag.cyan {
+      background: var(--cyan-soft);
+      color: var(--cyan);
+      border-color: rgba(34, 211, 238, 0.32);
+    }
+
+    .section-bone .section-tag {
+      background: var(--ink-dark);
+      color: #FFFFFF;
+      border-color: var(--ink-dark);
+    }
+
+    .sec-title {
+      font-size: clamp(1.75rem, 3.8vw, 2.8rem);
+      font-weight: 800;
+      margin-block-end: 0.7rem;
+    }
+
+    .sec-lead {
+      font-size: 1.03rem;
+      max-width: 60ch;
+      margin-block-end: 0;
+    }
+
+    .bodymap-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+      margin-block-start: 2.5rem;
+      align-items: center;
+    }
+
+    .scanner-stage {
+      position: relative;
+      background: linear-gradient(160deg, #111622 0%, #090B10 100%);
+      border: 1px solid rgba(34, 211, 238, 0.28);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+      box-shadow: var(--shadow-dark);
+      overflow: hidden;
+    }
+
+    .scanner-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--cyan);
+      font-weight: 600;
+      padding-block-end: 0.8rem;
+      margin-block-end: 0.8rem;
+      border-block-end: 1px solid var(--line-dark);
+    }
+
+    .scanner-canvas {
+      position: relative;
+      width: 100%;
+      max-width: 380px;
+      margin-inline: auto;
+      padding-block: 0.5rem;
+    }
+
+    /* خط المسح التشريحي المتحرك */
+    .bio-scanline {
+      position: absolute;
+      inset-inline: 8%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+      box-shadow: 0 0 18px 3px rgba(34, 211, 238, 0.45);
+      animation: bioSweep 4.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes bioSweep {
+      0%, 100% { top: 8%; opacity: 0.25; }
+      50% { top: 88%; opacity: 0.95; }
+    }
+
+    .hotspot-node {
+      cursor: pointer;
+      transition: transform 0.25s var(--ease-expo);
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .hotspot-node:hover { transform: scale(1.16); }
+
+    .hotspot-ring {
+      fill: none;
+      stroke: var(--cyan);
+      stroke-width: 2;
+      opacity: 0.5;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pingNode 2.4s ease-out infinite;
+    }
+
+    .hotspot-node.is-active .hotspot-ring { stroke: var(--signal); opacity: 0.95; }
+    .hotspot-node.is-active .hotspot-core { fill: var(--signal); }
+
+    @keyframes pingNode {
+      0% { transform: scale(0.9); opacity: 0.9; }
+      100% { transform: scale(1.85); opacity: 0; }
+    }
+
+    .zone-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.45rem;
+      margin-block-start: 1rem;
+    }
+
+    .zone-chip {
+      min-height: 40px;
+      padding: 0.4rem 0.85rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--line-dark);
+      background: rgba(255, 255, 255, 0.04);
+      color: #CBD5E1;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .zone-chip.is-active {
+      background: var(--signal);
+      border-color: var(--signal);
+      color: #FFFFFF;
+    }
+
+    .diagnosis-panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--line-dark);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-dark);
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .diag-badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    .diag-code {
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--cyan);
+      padding: 0.28rem 0.75rem;
+      border-radius: var(--radius-pill);
+      background: var(--cyan-soft);
+    }
+
+    .diag-title {
+      font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+      color: #FFFFFF;
+      margin-block-end: 0.25rem;
+    }
+
+    .diag-summary { color: var(--ink-muted); font-size: 0.96rem; margin: 0; }
+
+    .diag-split {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+    }
+
+    .diag-box {
+      padding: 1rem 1.1rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-panel-2);
+      border: 1px solid var(--line-dark);
+    }
+
+    .diag-box small {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--signal);
+      margin-block-end: 0.3rem;
+    }
+
+    .diag-box.rehab small { color: var(--cyan); }
+    .diag-box p { margin: 0; font-size: 0.9rem; color: #E2E8F0; }
+
+    /* ============================================================
+       3. RADIAL TELEMETRY MACRO & HYDRATION LAB (On Bone Light Surface)
+       ============================================================ */
+    .lab-card {
+      margin-block-start: 2.5rem;
+      background: var(--bg-bone-card);
+      border: 1.5px solid var(--line-light);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-light);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .lab-controls { display: flex; flex-direction: column; gap: 1.2rem; }
+
+    .slider-block {
+      background: var(--bg-bone);
+      border-radius: var(--radius-sm);
+      padding: 0.95rem 1.05rem;
+      border: 1px solid var(--line-light);
+    }
+
+    .slider-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-block-end: 0.45rem;
+    }
+
+    .slider-top label { font-weight: 700; font-size: 0.9rem; color: var(--ink-dark); }
+    .slider-val { font-family: var(--font-display); font-weight: 800; font-size: 1.2rem; color: var(--signal); }
+
+    input[type="range"].kinetic-range {
+      width: 100%;
+      accent-color: var(--signal);
+      height: 7px;
+      cursor: pointer;
+    }
+
+    .seg-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+    }
+
+    .seg-row.two { grid-template-columns: repeat(2, 1fr); }
+
+    .seg-pill {
+      min-height: 46px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--line-light);
+      background: var(--bg-bone);
+      color: var(--ink-dark-muted);
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .seg-pill.is-active {
+      background: var(--ink-dark);
+      border-color: var(--ink-dark);
+      color: #FFFFFF;
+    }
+
+    .radial-hub {
+      background: var(--bg-void);
+      color: #FFFFFF;
+      border-radius: var(--radius-md);
+      padding: 1.6rem 1.35rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.35rem;
+    }
+
+    .gauge-wrap {
+      position: relative;
+      width: 220px;
+      height: 220px;
+      display: grid;
+      place-items: center;
+    }
+
+    .gauge-svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .gauge-track { fill: none; stroke: rgba(255, 255, 255, 0.08); stroke-width: 15; }
+    .gauge-arc {
+      fill: none;
+      stroke-width: 15;
+      stroke-linecap: butt;
+      transition: stroke-dasharray 0.55s var(--ease-expo), stroke-dashoffset 0.55s var(--ease-expo);
+    }
+
+    .gauge-center {
+      position: absolute;
+      text-align: center;
+    }
+
+    .gauge-center small { display: block; font-size: 0.76rem; color: var(--ink-muted); }
+    .gauge-center strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 2.3rem;
+      font-weight: 900;
+      line-height: 1.1;
+      color: #FFFFFF;
+    }
+    .gauge-center span { font-size: 0.78rem; color: var(--signal); font-weight: 700; }
+
+    .macro-readout-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.65rem;
+    }
+
+    .macro-chip {
+      padding: 0.7rem 0.8rem;
+      border-radius: 12px;
+      background: var(--bg-panel);
+      border: 1px solid var(--line-dark);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .m-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    .macro-chip small { display: block; font-size: 0.74rem; color: var(--ink-muted); }
+    .macro-chip strong { display: block; font-family: var(--font-display); font-size: 0.98rem; color: #FFFFFF; }
+
+    /* ============================================================
+       4. EXPANDABLE CINEMA SPOTLIGHT STRIPS (Replaces Generic 3-Col Cards)
+       ============================================================ */
+    .tracks-stack {
+      margin-block-start: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .track-strip {
+      background: var(--bg-panel);
+      border: 1px solid var(--line-dark);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .track-strip.is-open {
+      border-color: var(--signal);
+      background: linear-gradient(135deg, #141925 0%, #10131A 100%);
+    }
+
+    .track-head {
+      width: 100%;
+      padding: 1.4rem 1.5rem;
+      background: transparent;
+      border: none;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      text-align: start;
+      cursor: pointer;
+    }
+
+    .track-head-main {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .track-num {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--signal);
+      min-width: 42px;
+    }
+
+    .track-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.15rem, 2.3vw, 1.48rem);
+      font-weight: 800;
+    }
+
+    .track-tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.24rem 0.7rem;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--cyan);
+    }
+
+    .track-chevron {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--line-dark);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: transform 0.3s var(--ease-expo), background-color 0.2s ease;
+    }
+
+    .track-strip.is-open .track-chevron {
+      transform: rotate(180deg);
+      background-color: var(--signal);
+      border-color: var(--signal);
+    }
+
+    .track-body {
+      display: none;
+      padding: 0 1.5rem 1.65rem;
+      border-block-start: 1px solid var(--line-dark);
+    }
+
+    .track-strip.is-open .track-body { display: grid; grid-template-columns: 1fr; gap: 1.25rem; padding-block-start: 1.35rem; }
+
+    .track-points {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.65rem;
+    }
+
+    .track-points li {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.94rem;
+      color: #E2E8F0;
+    }
+
+    .tp-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      background: var(--signal);
+      transform: rotate(45deg);
+      flex-shrink: 0;
+    }
+
+    /* ============================================================
+       5. VERTICAL ANIMATED TIMELINE SPINE + CHIP-FILTERED Q&A
+       ============================================================ */
+    .spine-wrap {
+      position: relative;
+      margin-block-start: 2.5rem;
+      padding-inline-start: 2.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.6rem;
+    }
+
+    .spine-track {
+      position: absolute;
+      inset-block: 8px;
+      inset-inline-start: 11px;
+      width: 3px;
+      background: var(--line-light);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .spine-fill {
+      width: 100%;
+      height: 0%;
+      background: linear-gradient(180deg, var(--signal), var(--ink-dark));
+      transition: height 0.25s ease-out;
+    }
+
+    .spine-node {
+      position: relative;
+      background: var(--bg-bone-card);
+      border: 1.5px solid var(--line-light);
+      border-radius: var(--radius-md);
+      padding: 1.35rem 1.4rem;
+      box-shadow: var(--shadow-light);
+    }
+
+    .spine-node::before {
+      content: "";
+      position: absolute;
+      inset-block-start: 1.55rem;
+      inset-inline-start: -2.05rem;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--bg-bone-card);
+      border: 4px solid var(--signal);
+      box-shadow: 0 0 0 4px var(--bg-bone);
+    }
+
+    .spine-node h3 { font-size: 1.15rem; margin-block-end: 0.35rem; color: var(--ink-dark); }
+    .spine-node p { margin: 0; font-size: 0.94rem; }
+
+    /* Quick Answers Chip Selector (Replaces boring Accordion Wall) */
+    .qa-deck {
+      margin-block-start: 3.2rem;
+      background: var(--ink-dark);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+    }
+
+    .qa-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-block: 1.1rem 1.4rem;
+    }
+
+    .qa-chip {
+      min-height: 44px;
+      padding: 0.45rem 1rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.05);
+      color: #CBD5E1;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .qa-chip.is-active {
+      background: var(--signal);
+      border-color: var(--signal);
+      color: #FFFFFF;
+    }
+
+    .qa-stage {
+      background: var(--bg-panel);
+      border: 1px solid var(--line-dark);
+      border-radius: var(--radius-md);
+      padding: 1.35rem;
+    }
+
+    .qa-stage h4 { color: var(--cyan); font-size: 1.08rem; margin-block-end: 0.45rem; }
+    .qa-stage p { color: #E2E8F0; font-size: 0.95rem; margin: 0; }
+
+    /* ============================================================
+       6. 3-STEP INTERACTIVE ONBOARDING WIZARD (Replaces Boring Form)
+       ============================================================ */
+    .wizard-shell {
+      margin-block-start: 2.5rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .wizard-box {
+      background: var(--bg-panel);
+      border: 1px solid rgba(255, 59, 29, 0.35);
+      border-radius: var(--radius-lg);
+      padding: 1.65rem;
+      box-shadow: var(--shadow-dark);
+    }
+
+    .wiz-progress {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+      margin-block-end: 1.5rem;
+    }
+
+    .wiz-step-bar {
+      height: 5px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+
+    .wiz-step-bar span {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: var(--signal);
+      transition: width 0.35s var(--ease-expo);
+    }
+
+    .wiz-step-bar.is-done span,
+    .wiz-step-bar.is-active span { width: 100%; }
+
+    .wiz-pane { display: none; }
+    .wiz-pane.is-active { display: block; animation: fadeSlide 0.32s var(--ease-expo); }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .wiz-cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.7rem;
+      margin-block: 1rem 1.35rem;
+    }
+
+    .wiz-choice {
+      width: 100%;
+      min-height: 60px;
+      padding: 0.95rem 1.1rem;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--line-dark);
+      background: var(--bg-panel-2);
+      color: #FFFFFF;
+      text-align: start;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+      transition: all 0.2s ease;
+    }
+
+    .wiz-choice strong { display: block; font-family: var(--font-display); font-size: 0.98rem; }
+    .wiz-choice span { display: block; font-size: 0.82rem; color: var(--ink-muted); }
+    .wiz-choice.is-selected {
+      border-color: var(--signal);
+      background: var(--signal-soft);
+    }
+
+    .wiz-input {
+      width: 100%;
+      min-height: 48px;
+      padding: 0.72rem 1rem;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--line-dark);
+      background: #0B0D12;
+      color: #FFFFFF;
+      margin-block-end: 0.9rem;
+    }
+
+    .wiz-input:focus { outline: none; border-color: var(--cyan); }
+    textarea.wiz-input { min-height: 82px; resize: vertical; }
+
+    .wiz-sync-pill {
+      display: none;
+      padding: 0.65rem 0.9rem;
+      border-radius: var(--radius-sm);
+      background: var(--cyan-soft);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      color: var(--cyan);
+      font-size: 0.83rem;
+      font-weight: 600;
+      margin-block-end: 1rem;
+    }
+    .wiz-sync-pill.is-shown { display: block; }
+
+    .wiz-nav {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: space-between;
+      margin-block-start: 1rem;
+    }
+
+    .live-wa-preview {
+      background: #0B0D12;
+      border: 1px dashed rgba(34, 211, 238, 0.35);
+      border-radius: var(--radius-sm);
+      padding: 0.95rem 1rem;
+      font-size: 0.85rem;
+      color: #CBD5E1;
+      white-space: pre-line;
+      margin-block-end: 1rem;
+    }
+
+    .coach-dossier {
+      background: var(--bg-panel);
+      border: 1px solid var(--line-dark);
+      border-radius: var(--radius-lg);
+      padding: 1.65rem;
+    }
+
+    .dossier-list {
+      list-style: none;
+      margin: 1.2rem 0 1.4rem;
+      padding: 0;
+      display: grid;
+      gap: 0.8rem;
+    }
+
+    .dossier-list li {
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-panel-2);
+      border: 1px solid var(--line-dark);
+    }
+
+    .dossier-list small { display: block; font-size: 0.76rem; color: var(--cyan); font-weight: 700; }
+    .dossier-list strong { display: block; font-size: 0.94rem; color: #FFFFFF; margin-block-start: 0.15rem; }
+
+    /* الفوتر */
+    .site-footer {
+      border-block-start: 1px solid var(--line-dark);
+      padding-block: 2.2rem;
+      background: #050608;
+      color: var(--ink-muted);
+      font-size: 0.86rem;
+    }
+
+    .footer-flex {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    /* زر واتساب العائم */
+    .float-wa {
+      position: fixed;
+      inset-block-end: 1rem;
+      inset-inline-end: 1rem;
+      z-index: 95;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: var(--wa);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.88rem;
+      box-shadow: 0 12px 26px rgba(22, 163, 74, 0.36);
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+    .float-wa-txt { display: none; }
+    .float-wa.is-hidden { opacity: 0; pointer-events: none; transform: translateY(16px); }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s var(--ease-expo), transform 0.7s var(--ease-expo);
+    }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .mask-inner, .reveal { opacity: 1; transform: none; }
+    }
+
+    @media (min-width: 768px) {
+      .signal-ribbon { grid-template-columns: repeat(3, 1fr); }
+      .bodymap-grid { grid-template-columns: 0.92fr 1.08fr; gap: 2.25rem; }
+      .diag-split { grid-template-columns: repeat(2, 1fr); }
+      .lab-card { grid-template-columns: 1.08fr 0.92fr; padding: 2.1rem; }
+      .track-strip.is-open .track-body { grid-template-columns: 1.25fr 0.75fr; align-items: center; }
+      .track-points { grid-template-columns: repeat(2, 1fr); }
+      .wizard-shell { grid-template-columns: 1.2fr 0.8fr; }
+      .float-wa {
+        width: auto;
+        height: 50px;
+        padding-inline: 1.2rem;
+        border-radius: var(--radius-pill);
+        inset-block-end: 1.25rem;
+        inset-inline-end: 1.25rem;
+      }
+      .float-wa-txt { display: inline; }
+    }
+
+    @media (min-width: 1024px) {
+      .dock-links { display: flex; }
+      .dock-burger, .dock-drawer { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- شريط التنقل الزجاجي العائم -->
+  <div class="dock-wrap">
+    <nav class="dock-nav" aria-label="التنقل الرئيسي">
+      <a href="#top" class="dock-brand" aria-label="كابتن محمد عجواني">
+        <span class="dock-pulse-badge" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12h4l3-8 4 16 3-8h4" />
+          </svg>
+        </span>
+        <span>
+          <span class="dock-title">محمد عجواني</span>
+          <span class="dock-sub">أداء وتأهيل رياضي</span>
+        </span>
+      </a>
+
+      <div class="dock-links">
+        <a href="#bodymap">خريطة الجسم</a>
+        <a href="#macrolab">مختبر السعرات</a>
+        <a href="#tracks">المسارات</a>
+        <a href="#timeline">نظام العمل</a>
+        <a href="#onboard">ابدأ الآن</a>
+      </div>
+
+      <div class="dock-actions">
+        <a href="#onboard" class="dock-cta">ابدأ تقييمك</a>
+        <button type="button" class="dock-burger" id="dockBurger" aria-expanded="false" aria-controls="dockDrawer" aria-label="فتح القائمة">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <div class="dock-drawer" id="dockDrawer">
+      <ul class="drawer-list">
+        <li><a href="#bodymap">خريطة الجسم للتدريب والتأهيل <span>←</span></a></li>
+        <li><a href="#macrolab">مختبر السعرات والماكروز <span>←</span></a></li>
+        <li><a href="#tracks">مسارات المتابعة والتدريب <span>←</span></a></li>
+        <li><a href="#timeline">نظام العمل والأسئلة السريعة <span>←</span></a></li>
+        <li><a href="#onboard">تجهيز خطتك على واتساب <span>←</span></a></li>
+      </ul>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- 1. CINEMATIC POSTER HERO -->
+    <section class="arena-hero" id="heroSection">
+      <canvas class="arena-canvas" id="arenaCanvas" aria-hidden="true"></canvas>
+      <div class="container">
+        <div class="hero-center">
+          <div class="telemetry-pill">
+            <span class="ekg-dot" aria-hidden="true"></span>
+            <span>كابتن محمد عجواني • أخصائي تغذية ولياقة وتأهيل طبي رياضي</span>
+          </div>
+
+          <h1 class="poster-title">
+            <span class="mask-line"><span class="mask-inner">ابنِ جسماً أقوى</span></span>
+            <span class="mask-line"><span class="mask-inner"><span class="accent-signal">بمنهج علمي</span> وبدون إصابات</span></span>
+          </h1>
+
+          <p class="poster-sub">
+            الفرق بين التمرين العشوائي والنتيجة الحقيقية هو التخصص: خطط تدريب وتغذية مبنية على تشريح جسمك، سواء هدفك حرق دهون، بناء عضل صافي، أو تأهيل طبي رياضي يعيدك للتمرين بأمان.
+          </p>
+
+          <div class="poster-actions">
+            <a href="#bodymap" class="btn btn-signal">
+              <span>اختبر خريطة جسمك الآن</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 12H5M12 19l-7-7 7-7" />
+              </svg>
+            </a>
+            <a href="#onboard" class="btn btn-glass" data-direct-wa>تواصل واتساب مباشر</a>
+          </div>
+
+          <div class="signal-ribbon">
+            <div class="ribbon-card">
+              <span class="ribbon-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+                </svg>
+              </span>
+              <div>
+                <strong>أونلاين كوتشنج مخصص</strong>
+                <span>متابعة أسبوعية وتعديل مستمر لأي مكان</span>
+              </div>
+            </div>
+
+            <div class="ribbon-card">
+              <span class="ribbon-icon is-cyan" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                </svg>
+              </span>
+              <div>
+                <strong>تأهيل طبي رياضي</strong>
+                <span>علاج أسباب آلام الظهر والركبة والكتف</span>
+              </div>
+            </div>
+
+            <div class="ribbon-card">
+              <span class="ribbon-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3 3" />
+                </svg>
+              </span>
+              <div>
+                <strong>تغذية مرنة وعملية</strong>
+                <span>أكل البيت بحساب دقيق وبدون حرمان</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. INTERACTIVE BIOMECHANICAL BODY-MAP -->
+    <section class="section" id="bodymap">
+      <div class="container">
+        <div class="reveal">
+          <span class="section-tag cyan">تشخيص تفاعلي • الأداء والتأهيل</span>
+          <h2 class="sec-title">اضغط على المنطقة اللي عايز تطورها أو تأهلها</h2>
+          <p class="sec-lead" style="color:var(--ink-muted);">
+            اختار أي نقطة على خريطة الجسم عشان تشوف إزاي كابتن محمد عجواني بيتعامل معاها بين «التدريب الرياضي» و«التأهيل الطبي الآمن».
+          </p>
+        </div>
+
+        <div class="bodymap-grid">
+          <div class="scanner-stage reveal">
+            <div class="scanner-header">
+              <span>BIOMECHANICAL SCAN</span>
+              <span id="scanLabel" dir="ltr">ZONE: LOWER BACK</span>
+            </div>
+
+            <div class="scanner-canvas">
+              <div class="bio-scanline" aria-hidden="true"></div>
+              <svg viewBox="0 0 320 420" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="خريطة تفاعلية لمناطق الجسم للتدريب والتأهيل">
+                <!-- خطوط الشبكة الخلفية -->
+                <line x1="160" y1="12" x2="160" y2="408" stroke="rgba(34,211,238,0.16)" stroke-dasharray="4 5" />
+                <circle cx="160" cy="210" r="142" stroke="rgba(255,255,255,0.05)" stroke-dasharray="6 6" />
+
+                <!-- هيكل رياضي متجهي نظيف (Athletic Silhouette) -->
+                <g stroke="rgba(248,250,252,0.42)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="rgba(255,255,255,0.03)">
+                  <!-- الرأس والرقبة -->
+                  <circle cx="160" cy="48" r="22" />
+                  <path d="M150 70v16M170 70v16" />
+                  <!-- الكتفين والصدر والجذع -->
+                  <path d="M112 94 C132 84 188 84 208 94 L222 118 L208 198 L194 232 L126 232 L112 198 L98 118 Z" />
+                  <!-- الذراعان -->
+                  <path d="M100 102 L72 158 L66 226" />
+                  <path d="M220 102 L248 158 L254 226" />
+                  <!-- الساقان -->
+                  <path d="M132 232 L122 316 L116 394" />
+                  <path d="M188 232 L198 316 L204 394" />
+                  <path d="M160 232 L152 316 L146 394" stroke-opacity="0.28" />
+                  <path d="M160 232 L168 316 L174 394" stroke-opacity="0.28" />
+                </g>
+
+                <!-- النقاط التفاعلية (Clickable Anatomical Hotspots) -->
+                <!-- 1. الكتف والرقبة -->
+                <g class="hotspot-node" data-zone="shoulder" tabindex="0" role="button" aria-label="الكتف والرقبة">
+                  <circle class="hotspot-ring" cx="212" cy="102" r="11" />
+                  <circle class="hotspot-core" cx="212" cy="102" r="7" fill="#22D3EE" />
+                </g>
+
+                <!-- 2. الصدر والتضخيم العلوي -->
+                <g class="hotspot-node" data-zone="upper" tabindex="0" role="button" aria-label="بناء الكتلة العضلية">
+                  <circle class="hotspot-ring" cx="136" cy="128" r="11" />
+                  <circle class="hotspot-core" cx="136" cy="128" r="7" fill="#22D3EE" />
+                </g>
+
+                <!-- 3. أسفل الظهر والعمود الفقري -->
+                <g class="hotspot-node is-active" data-zone="back" tabindex="0" role="button" aria-label="أسفل الظهر والعمود الفقري">
+                  <circle class="hotspot-ring" cx="160" cy="186" r="12" />
+                  <circle class="hotspot-core" cx="160" cy="186" r="7.5" fill="#FF3B1D" />
+                </g>
+
+                <!-- 4. الكور وحرق الدهون -->
+                <g class="hotspot-node" data-zone="fatloss" tabindex="0" role="button" aria-label="البطن وحرق الدهون">
+                  <circle class="hotspot-ring" cx="182" cy="214" r="11" />
+                  <circle class="hotspot-core" cx="182" cy="214" r="7" fill="#22D3EE" />
+                </g>
+
+                <!-- 5. الركبة والطرف السفلي -->
+                <g class="hotspot-node" data-zone="knee" tabindex="0" role="button" aria-label="الركبة والمفاصل">
+                  <circle class="hotspot-ring" cx="122" cy="316" r="11" />
+                  <circle class="hotspot-core" cx="122" cy="316" r="7" fill="#22D3EE" />
+                </g>
+              </svg>
+            </div>
+
+            <div class="zone-pills" role="tablist" aria-label="اختيار المنطقة">
+              <button type="button" class="zone-chip is-active" data-zone="back">أسفل الظهر</button>
+              <button type="button" class="zone-chip" data-zone="fatloss">حرق الدهون والبطن</button>
+              <button type="button" class="zone-chip" data-zone="upper">بناء عضلي</button>
+              <button type="button" class="zone-chip" data-zone="shoulder">الكتف والرقبة</button>
+              <button type="button" class="zone-chip" data-zone="knee">الركبة والمفاصل</button>
+            </div>
+          </div>
+
+          <div class="diagnosis-panel reveal">
+            <div class="diag-badge-row">
+              <span class="diag-code" id="diagCode">بروتوكول تأهيل وأداء</span>
+              <span style="font-size:0.82rem;color:var(--ink-muted);" id="diagTag">الأكثر شيوعاً</span>
+            </div>
+
+            <div>
+              <h3 class="diag-title" id="diagTitle">تأهيل وتقوية أسفل الظهر والعمود الفقري</h3>
+              <p class="diag-summary" id="diagSummary">
+                آلام أسفل الظهر والانزلاق الغضروفي البسيط مش معناها تبطّل تمرين — معناها تبدأ بخطة تقوية عميقة لعضلات الكور وثبات الفقرات بدون تحميل خاطئ.
+              </p>
+            </div>
+
+            <div class="diag-split">
+              <div class="diag-box">
+                <small>الخطأ الشائع في الجيم</small>
+                <p id="diagMistake">أداء تمارين سحب وقرفصاء بأوزان عشوائية بدون تفعيل عضلات الجذع العميقة أو مراعاة زوايا الحوض.</p>
+              </div>
+              <div class="diag-box rehab">
+                <small>منهج كابتن محمد عجواني</small>
+                <p id="diagMethod">تقييم حركي أولي، تمارين ثبات وتنفس وتقوية تدريجية، ثم العودة التدريجية للتمارين الأساسية بدون ألم.</p>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-signal" id="useZoneBtn" style="width:100%;">
+              <span>ابدأ خطة لهذه المنطقة مع الكابتن</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. RADIAL TELEMETRY MACRO & HYDRATION LAB (Contrast Light Section) -->
+    <section class="section section-bone" id="macrolab">
+      <div class="container">
+        <div class="reveal">
+          <span class="section-tag">مختبر التغذية والأداء</span>
+          <h2 class="sec-title">اعرف أرقام جسمك الحقيقية في ثواني</h2>
+          <p class="sec-lead">
+            حرّك المؤشرات وشوف توزيع السعرات، البروتين، الكربوهيدرات، الدهون، واحتياجك اليومي من المياه بيتحدث لحظياً على العداد الدائري.
+          </p>
+        </div>
+
+        <div class="lab-card reveal">
+          <div class="lab-controls">
+            <div class="seg-row two" role="group" aria-label="النوع">
+              <button type="button" class="seg-pill is-active" data-sex="male">ذكر</button>
+              <button type="button" class="seg-pill" data-sex="female">أنثى</button>
+            </div>
+
+            <div class="slider-block">
+              <div class="slider-top">
+                <label for="sWeight">الوزن الحالي</label>
+                <span class="slider-val"><span id="vWeight">82</span> كجم</span>
+              </div>
+              <input type="range" id="sWeight" class="kinetic-range" min="45" max="150" value="82" />
+            </div>
+
+            <div class="slider-block">
+              <div class="slider-top">
+                <label for="sHeight">الطول</label>
+                <span class="slider-val"><span id="vHeight">176</span> سم</span>
+              </div>
+              <input type="range" id="sHeight" class="kinetic-range" min="145" max="205" value="176" />
+            </div>
+
+            <div class="slider-block">
+              <div class="slider-top">
+                <label for="sAge">السن</label>
+                <span class="slider-val"><span id="vAge">26</span> سنة</span>
+              </div>
+              <input type="range" id="sAge" class="kinetic-range" min="16" max="65" value="26" />
+            </div>
+
+            <div>
+              <label style="display:block;font-weight:700;font-size:0.88rem;margin-block-end:0.45rem;">الهدف التدريبي</label>
+              <div class="seg-row" role="group" aria-label="الهدف">
+                <button type="button" class="seg-pill is-active" data-mgoal="cut">تنشيف دهون</button>
+                <button type="button" class="seg-pill" data-mgoal="recomp">تأهيل وثبات</button>
+                <button type="button" class="seg-pill" data-mgoal="bulk">بناء عضلي</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="radial-hub">
+            <div class="gauge-wrap">
+              <svg class="gauge-svg" viewBox="0 0 220 220" aria-hidden="true">
+                <circle class="gauge-track" cx="110" cy="110" r="88" />
+                <circle class="gauge-arc" id="arcProtein" cx="110" cy="110" r="88" stroke="#FF3B1D" stroke-dasharray="180 553" stroke-dashoffset="0" />
+                <circle class="gauge-arc" id="arcCarbs" cx="110" cy="110" r="88" stroke="#22D3EE" stroke-dasharray="230 553" stroke-dashoffset="-180" />
+                <circle class="gauge-arc" id="arcFats" cx="110" cy="110" r="88" stroke="#F59E0B" stroke-dasharray="143 553" stroke-dashoffset="-410" />
+              </svg>
+              <div class="gauge-center">
+                <small>الاحتياج التقديري</small>
+                <strong id="outKcal">2280</strong>
+                <span>سعر حراري / يوم</span>
+              </div>
+            </div>
+
+            <div class="macro-readout-grid">
+              <div class="macro-chip">
+                <span class="m-dot" style="background:#FF3B1D;"></span>
+                <div><small>بروتين يومي</small><strong id="outP">164 جم</strong></div>
+              </div>
+              <div class="macro-chip">
+                <span class="m-dot" style="background:#22D3EE;"></span>
+                <div><small>كربوهيدرات</small><strong id="outC">252 جم</strong></div>
+              </div>
+              <div class="macro-chip">
+                <span class="m-dot" style="background:#F59E0B;"></span>
+                <div><small>دهون صحية</small><strong id="outF">63 جم</strong></div>
+              </div>
+              <div class="macro-chip">
+                <span class="m-dot" style="background:#38BDF8;"></span>
+                <div><small>مياه مقترحة</small><strong id="outW">3.1 لتر</strong></div>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-signal" id="syncLabBtn" style="width:100%;">
+              <span>إرفاق أرقامي لخطة الكابتن</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. EXPANDABLE CINEMA SPOTLIGHT TRACKS -->
+    <section class="section" id="tracks">
+      <div class="container">
+        <div class="reveal">
+          <span class="section-tag">مسارات التدريب والمتابعة</span>
+          <h2 class="sec-title">ثلاثة مسارات واضحة — اختار الأنسب ليومك</h2>
+          <p class="sec-lead" style="color:var(--ink-muted);">
+            اضغط على أي مسار عشان تشوف التفاصيل الكاملة للي بتستلمه مع كابتن محمد عجواني.
+          </p>
+        </div>
+
+        <div class="tracks-stack reveal">
+          <!-- مسار 01 -->
+          <article class="track-strip is-open">
+            <button type="button" class="track-head" aria-expanded="true">
+              <span class="track-head-main">
+                <span class="track-num">01</span>
+                <span class="track-title">المتابعة الأونلاين الشاملة (Online Coaching)</span>
+                <span class="track-tag">الأكثر اختياراً</span>
+              </span>
+              <span class="track-chevron" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6" /></svg>
+              </span>
+            </button>
+            <div class="track-body">
+              <ul class="track-points">
+                <li><span class="tp-dot"></span><span>برنامج تمرين مفصّل لعدد أيامك (جيم أو بيت)</span></li>
+                <li><span class="tp-dot"></span><span>خطة تغذية مرنة من أكل البيت وببدائل يومية</span></li>
+                <li><span class="tp-dot"></span><span>مراجعة فيديوهات أدائك لتصحيح التكنيك</span></li>
+                <li><span class="tp-dot"></span><span>تقييم أسبوعي وتحديث للأوزان والسعرات</span></li>
+              </ul>
+              <div>
+                <button type="button" class="btn btn-signal" data-choose-track="المتابعة الأونلاين الشاملة (Online Coaching)" style="width:100%;">
+                  <span>اختر مسار الأونلاين</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- مسار 02 -->
+          <article class="track-strip">
+            <button type="button" class="track-head" aria-expanded="false">
+              <span class="track-head-main">
+                <span class="track-num">02</span>
+                <span class="track-title">التأهيل الطبي الرياضي والعودة الآمنة</span>
+                <span class="track-tag">تخصص دقيق</span>
+              </span>
+              <span class="track-chevron" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6" /></svg>
+              </span>
+            </button>
+            <div class="track-body">
+              <ul class="track-points">
+                <li><span class="tp-dot"></span><span>تقييم حركي ونقاط الضعف العضلي والمفصلي</span></li>
+                <li><span class="tp-dot"></span><span>تمارين علاجية وتصحيحية لآلام الظهر والركبة والكتف</span></li>
+                <li><span class="tp-dot"></span><span>بروتوكول عودة تدريجية آمنة للأوزان أو الملاعب</span></li>
+                <li><span class="tp-dot"></span><span>متابعة دقيقة لمستوى الألم والمدى الحركي</span></li>
+              </ul>
+              <div>
+                <button type="button" class="btn btn-signal" data-choose-track="التأهيل الطبي الرياضي" style="width:100%;">
+                  <span>اختر مسار التأهيل</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- مسار 03 -->
+          <article class="track-strip">
+            <button type="button" class="track-head" aria-expanded="false">
+              <span class="track-head-main">
+                <span class="track-num">03</span>
+                <span class="track-title">التدريب الشخصي المباشر والتغذية الرياضية</span>
+                <span class="track-tag">مصر الجديدة / القاهرة</span>
+              </span>
+              <span class="track-chevron" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6" /></svg>
+              </span>
+            </button>
+            <div class="track-body">
+              <ul class="track-points">
+                <li><span class="tp-dot"></span><span>إشراف عملي مباشر على كل عدة وزاوية تمرين</span></li>
+                <li><span class="tp-dot"></span><span>قياسات دورية لنسبة الدهون والكتلة العضلية</span></li>
+                <li><span class="tp-dot"></span><span>إدارة شدة التمرين والتدرج في الأوزان بأمان</span></li>
+                <li><span class="tp-dot"></span><span>خطة غذائية ومكملات حسب احتياجك الفعلي</span></li>
+              </ul>
+              <div>
+                <button type="button" class="btn btn-signal" data-choose-track="التدريب الشخصي المباشر (Personal Training)" style="width:100%;">
+                  <span>اختر التدريب الشخصي</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ANIMATED VERTICAL TIMELINE + CHIP-FILTERED Q&A -->
+    <section class="section section-bone" id="timeline">
+      <div class="container">
+        <div class="reveal">
+          <span class="section-tag">منهجية التنفيذ</span>
+          <h2 class="sec-title">خطوات واضحة من أول رسالة لحد النتيجة</h2>
+          <p class="sec-lead">
+            كل متدرب ليه ملف ومتابعة مستقلة — بدون جداول مكررة وبدون تعقيد.
+          </p>
+        </div>
+
+        <div class="spine-wrap" id="spineWrap">
+          <div class="spine-track" aria-hidden="true"><div class="spine-fill" id="spineFill"></div></div>
+
+          <div class="spine-node reveal">
+            <h3>1. التقييم المبدئي وجمع البيانات</h3>
+            <p>مراجعة الوزن والطول وطبيعة يومك وأي إصابات أو آلام مفاصل سابقة لتحديد نقطة البداية الصح.</p>
+          </div>
+          <div class="spine-node reveal">
+            <h3>2. تصميم خطة التمرين والتغذية</h3>
+            <p>بناء جدول تمرين عملي ونظام غذائي مرن ببدائل واضحة تقدر تطبقها في بيتك وشغلك بسهولة.</p>
+          </div>
+          <div class="spine-node reveal">
+            <h3>3. متابعة أسبوعية وتعديل ذكي</h3>
+            <p>مراجعة تطور القياسات وفيديوهات التمرين، وتعديل السعرات أو التمارين كل ما جسمك يستجيب.</p>
+          </div>
+        </div>
+
+        <!-- إجابات سريعة بفلتر أزرار بدل الأكورديون التقليدي -->
+        <div class="qa-deck reveal">
+          <span class="section-tag cyan" style="margin-block-end:0.35rem;">إجابات مباشرة</span>
+          <h3 style="font-size:1.35rem;color:#FFFFFF;margin-block-end:0.2rem;">اضغط على السؤال اللي في بالك</h3>
+
+          <div class="qa-chips" role="tablist" aria-label="الأسئلة الشائعة">
+            <button type="button" class="qa-chip is-active" data-qa="food">هل الدايت مكلف أو فيه حرمان؟</button>
+            <button type="button" class="qa-chip" data-qa="injury">عندي إصابة قديمة، ينفع أتمرن؟</button>
+            <button type="button" class="qa-chip" data-qa="home">بتمرن في البيت بس، ينفع؟</button>
+            <button type="button" class="qa-chip" data-qa="pricing">إزاي أعرف تفاصيل الباقات؟</button>
+          </div>
+
+          <div class="qa-stage">
+            <h4 id="qaQ">هل الدايت مكلف أو فيه حرمان؟</h4>
+            <p id="qaA">النظام الغذائي بيتبني على الأكلات المتاحة في بيتك وميزانيتك اليومية مع بدائل مرنة للبروتين والكربوهيدرات عشان تلتزم بيه كأسلوب حياة مش أسبوعين وتزهق.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 3-STEP INTERACTIVE ONBOARDING WIZARD -->
+    <section class="section" id="onboard">
+      <div class="container">
+        <div class="reveal">
+          <span class="section-tag">تجهيز ملفك في 3 خطوات</span>
+          <h2 class="sec-title">ابعت بياناتك جاهزة لواتساب كابتن محمد عجواني</h2>
+          <p class="sec-lead" style="color:var(--ink-muted);">
+            اختار في 3 خطوات سريعة وهتتجهّز رسالة منظمة بكل تفاصيلك تتبعت مباشرة للكابتن للرد عليك بأقرب باقة وموعد.
+          </p>
+        </div>
+
+        <div class="wizard-shell">
+          <div class="wizard-box reveal">
+            <div class="wiz-progress" aria-label="خطوات الاستمارة">
+              <div class="wiz-step-bar is-active" id="bar1"><span></span></div>
+              <div class="wiz-step-bar" id="bar2"><span></span></div>
+              <div class="wiz-step-bar" id="bar3"><span></span></div>
+            </div>
+
+            <div class="wiz-sync-pill" id="wizSyncPill"></div>
+
+            <!-- Step 1 -->
+            <div class="wiz-pane is-active" id="wizStep1">
+              <h3 style="font-size:1.25rem;margin-block-end:0.25rem;">الخطوة 1 من 3: اختار نوع المتابعة</h3>
+              <p style="color:var(--ink-muted);font-size:0.9rem;margin:0;">اضغط على المسار المطلوب للانتقال للخطوة التالية:</p>
+              <div class="wiz-cards">
+                <button type="button" class="wiz-choice is-selected" data-wtrack="المتابعة الأونلاين الشاملة (Online Coaching)">
+                  <div><strong>المتابعة الأونلاين الشاملة</strong><span>خطة تمرين وتغذية ومتابعة أسبوعية من أي مكان</span></div>
+                  <span style="color:var(--signal);font-weight:800;">←</span>
+                </button>
+                <button type="button" class="wiz-choice" data-wtrack="التأهيل الطبي الرياضي">
+                  <div><strong>التأهيل الطبي الرياضي</strong><span>تأهيل آلام الظهر والركبة والكتف والعودة للتمرين</span></div>
+                  <span style="color:var(--cyan);font-weight:800;">←</span>
+                </button>
+                <button type="button" class="wiz-choice" data-wtrack="التدريب الشخصي المباشر (Personal Training)">
+                  <div><strong>التدريب الشخصي المباشر</strong><span>إشراف عملي وتغذية رياضية في مصر الجديدة / القاهرة</span></div>
+                  <span style="color:var(--signal);font-weight:800;">←</span>
+                </button>
+              </div>
+              <div class="wiz-nav" style="justify-content:flex-end;">
+                <button type="button" class="btn btn-signal" id="nextTo2">التالي ←</button>
+              </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="wiz-pane" id="wizStep2">
+              <h3 style="font-size:1.25rem;margin-block-end:0.25rem;">الخطوة 2 من 3: هدفك ومكان تمرينك</h3>
+              <p style="color:var(--ink-muted);font-size:0.9rem;margin-block-end:1rem;">حدد الهدف الرئيسي والمكان المتاح ليك:</p>
+
+              <label for="wizGoal" style="display:block;font-size:0.86rem;font-weight:700;margin-block-end:0.35rem;">الهدف الرئيسي</label>
+              <select id="wizGoal" class="wiz-input">
+                <option value="تنشيف وحرق دهون">تنشيف وحرق دهون</option>
+                <option value="بناء عضلي وزيادة قوة">بناء عضلي وزيادة قوة</option>
+                <option value="تأهيل إصابة أو ألم مفصل">تأهيل إصابة أو ألم مفصل</option>
+                <option value="تحسين اللياقة والشكل العام">تحسين اللياقة والشكل العام</option>
+              </select>
+
+              <label for="wizPlace" style="display:block;font-size:0.86rem;font-weight:700;margin-block-end:0.35rem;">مكان التمرين</label>
+              <select id="wizPlace" class="wiz-input">
+                <option value="في الجيم">في الجيم</option>
+                <option value="في البيت">في البيت</option>
+                <option value="تدريب شخصي مباشر مع الكابتن">تدريب شخصي مباشر مع الكابتن</option>
+              </select>
+
+              <div class="wiz-nav">
+                <button type="button" class="btn btn-glass" id="backTo1">→ السابق</button>
+                <button type="button" class="btn btn-signal" id="nextTo3">التالي ←</button>
+              </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="wiz-pane" id="wizStep3">
+              <h3 style="font-size:1.25rem;margin-block-end:0.25rem;">الخطوة 3 من 3: اسمك وإرسال مباشر لواتساب</h3>
+              <p style="color:var(--ink-muted);font-size:0.9rem;margin-block-end:1rem;">راجع معاينة الرسالة واضغط إرسال لفتح واتساب الكابتن:</p>
+
+              <input type="text" id="wizName" class="wiz-input" placeholder="اكتب اسمك الكريم *" required />
+              <textarea id="wizNote" class="wiz-input" placeholder="أي ملاحظات أو تفاصيل إصابة قديمة (اختياري)..."></textarea>
+
+              <div class="live-wa-preview" id="liveWaPreview" aria-label="معاينة رسالة واتساب"></div>
+
+              <div class="wiz-nav">
+                <button type="button" class="btn btn-glass" id="backTo2">→ السابق</button>
+                <button type="button" class="btn btn-wa" id="sendWizWa" style="flex:1 1 auto;">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                  </svg>
+                  <span>إرسال الآن عبر واتساب</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="coach-dossier reveal" aria-label="ملف التواصل المباشر">
+            <span class="section-tag cyan">ملف التواصل المباشر</span>
+            <h3 style="font-size:1.35rem;margin-block-end:0.35rem;">كابتن محمد عجواني</h3>
+            <p style="color:var(--ink-muted);font-size:0.92rem;margin:0;">
+              مدرب محترف وأخصائي التغذية واللياقة البدنية والتأهيل الطبي الرياضي.
+            </p>
+
+            <ul class="dossier-list">
+              <li>
+                <small>الموقع</small>
+                <strong>شارع الحجاز، النزهة، مصر الجديدة، القاهرة (والمتابعة أونلاين لأي مكان)</strong>
+              </li>
+              <li>
+                <small>أيام العمل</small>
+                <strong>السبت – الخميس (متاح يومياً عدا الجمعة)</strong>
+              </li>
+              <li>
+                <small>الموبايل والواتساب المباشر</small>
+                <strong dir="ltr" id="coachPhoneDisplay">01005887134</strong>
+              </li>
+            </ul>
+
+            <div style="display:flex;flex-wrap:wrap;gap:0.7rem;">
+              <a href="tel:+201005887134" id="callBtn" class="btn btn-signal" style="flex:1 1 auto;">اتصال مباشر</a>
+              <a href="#onboard" class="btn btn-glass" data-direct-wa style="flex:1 1 auto;">واتساب سريع</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-flex">
+      <span>© <span id="yr">2026</span> كابتن محمد عجواني — التدريب الرياضي والتغذية والتأهيل الطبي الرياضي.</span>
+      <span>شارع الحجاز، النزهة، القاهرة</span>
+    </div>
+  </footer>
+
+  <!-- زر واتساب العائم -->
+  <a href="#onboard" class="float-wa is-hidden" id="floatWa" data-direct-wa aria-label="تواصل واتساب">
+    <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+    </svg>
+    <span class="float-wa-txt">واتساب الكابتن</span>
+  </a>
+
+  <script>
+    const COACH = {
+      wa: "201005887134",
+      phone: "01005887134"
+    };
+
+    function waLink(text) {
+      return `https://wa.me/${COACH.wa}?text=${encodeURIComponent(text)}`;
+    }
+
+    document.getElementById("coachPhoneDisplay").textContent = COACH.phone;
+    document.getElementById("callBtn").href = `tel:+${COACH.wa}`;
+    document.getElementById("yr").textContent = new Date().getFullYear();
+
+    document.querySelectorAll("[data-direct-wa]").forEach((el) => {
+      el.href = waLink("السلام عليكم كابتن محمد عجواني، حابب أستفسر عن برامج المتابعة والتأهيل.");
+      el.target = "_blank";
+      el.rel = "noopener noreferrer";
+    });
+
+    /* قائمة الموبايل العائمة */
+    const dockBurger = document.getElementById("dockBurger");
+    const dockDrawer = document.getElementById("dockDrawer");
+    dockBurger.addEventListener("click", () => {
+      const open = dockDrawer.classList.toggle("is-open");
+      dockBurger.setAttribute("aria-expanded", String(open));
+    });
+    dockDrawer.querySelectorAll("a").forEach((a) => {
+      a.addEventListener("click", () => {
+        dockDrawer.classList.remove("is-open");
+        dockBurger.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    /* 1. Interactive 60fps Canvas Kinetic Force-Waves (Hero Arena) */
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const arenaCanvas = document.getElementById("arenaCanvas");
+    const heroSection = document.getElementById("heroSection");
+
+    if (arenaCanvas && !prefersReduced) {
+      const ctx = arenaCanvas.getContext("2d");
+      let w = 0, h = 0, t = 0, raf = null;
+      let pointerY = 0.5;
+
+      function resizeArena() {
+        w = arenaCanvas.width = heroSection.clientWidth;
+        h = arenaCanvas.height = heroSection.clientHeight;
+      }
+
+      heroSection.addEventListener("pointermove", (e) => {
+        const rect = heroSection.getBoundingClientRect();
+        pointerY = Math.min(1, Math.max(0, (e.clientY - rect.top) / rect.height));
+      }, { passive: true });
+
+      function drawWaves() {
+        ctx.clearRect(0, 0, w, h);
+        t += 0.018;
+
+        const waves = [
+          { amp: 24, freq: 0.008, speed: 1.0, yOff: 0.42, color: "rgba(255, 59, 29, 0.24)", lw: 1.8 },
+          { amp: 18, freq: 0.012, speed: -1.35, yOff: 0.54, color: "rgba(34, 211, 238, 0.19)", lw: 1.4 },
+          { amp: 30, freq: 0.006, speed: 0.7, yOff: 0.66, color: "rgba(255, 59, 29, 0.12)", lw: 1.2 }
+        ];
+
+        for (const wv of waves) {
+          ctx.beginPath();
+          const baseY = h * (wv.yOff + (pointerY - 0.5) * 0.07);
+          for (let x = 0; x <= w; x += 14) {
+            const y = baseY + Math.sin(x * wv.freq + t * wv.speed) * wv.amp
+              + Math.cos(x * wv.freq * 0.5 - t) * (wv.amp * 0.35);
+            if (x === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = wv.color;
+          ctx.lineWidth = wv.lw;
+          ctx.stroke();
+        }
+        raf = requestAnimationFrame(drawWaves);
+      }
+
+      resizeArena();
+      window.addEventListener("resize", resizeArena, { passive: true });
+
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver((entries) => {
+          if (entries[0].isIntersecting) { if (!raf) drawWaves(); }
+          else if (raf) { cancelAnimationFrame(raf); raf = null; }
+        }, { threshold: 0.05 }).observe(heroSection);
+      } else {
+        drawWaves();
+      }
+    }
+
+    /* 2. Interactive Anatomical Body-Map */
+    const ZONES = {
+      back: {
+        scan: "ZONE: LOWER BACK",
+        code: "بروتوكول تأهيل وأداء",
+        tag: "الأكثر شيوعاً",
+        title: "تأهيل وتقوية أسفل الظهر والعمود الفقري",
+        summary: "آلام أسفل الظهر والانزلاق الغضروفي البسيط مش معناها تبطّل تمرين — معناها تبدأ بخطة تقوية عميقة لعضلات الكور وثبات الفقرات بدون تحميل خاطئ.",
+        mistake: "أداء تمارين سحب وقرفصاء بأوزان عشوائية بدون تفعيل عضلات الجذع العميقة أو مراعاة زوايا الحوض.",
+        method: "تقييم حركي أولي، تمارين ثبات وتنفس وتقوية تدريجية، ثم العودة التدريجية للتمارين الأساسية بدون ألم.",
+        track: "التأهيل الطبي الرياضي",
+        goal: "تأهيل إصابة أو ألم مفصل",
+        label: "تأهيل أسفل الظهر"
+      },
+      fatloss: {
+        scan: "ZONE: CORE & METABOLIC",
+        code: "بروتوكول حرق دهون",
+        tag: "نتائج ملموسة",
+        title: "تنشيف دهون البطن وإعادة تشكيل الجسم",
+        summary: "حرق الدهون العنيدة مش بتمارين بطن 500 عدة — لكن بعجز سعرات ذكي وبروتين كافي مع تمرين مقاومة يحافظ على عضلاتك.",
+        mistake: "تجويع قاسي وكارديو مبالغ فيه يؤدي لفقدان عضلات وثبات سريع في الوزن وإرهاق مستمر.",
+        method: "نظام أكل مرن من البيت بحساب دقيق للماكروز + جدول مقاومة وكارديو يناسب ساعات شغلك ويومك.",
+        track: "المتابعة الأونلاين الشاملة (Online Coaching)",
+        goal: "تنشيف وحرق دهون",
+        label: "تنشيف وحرق دهون البطن"
+      },
+      upper: {
+        scan: "ZONE: HYPERTROPHY",
+        code: "بروتوكول بناء عضلي",
+        tag: "زيادة قوة وحجم",
+        title: "بناء الكتلة العضلية وتناسق الجزء العلوي",
+        summary: "تطوير الصدر والظهر والذراعين يعتمد على حجم تدريبي محسوب وتدرج حقيقي في الأوزان مع استشفاء وتغذية كافية.",
+        mistake: "تغيير التمارين كل أسبوع واللعب بأوزان أكبر من التحكم الحركي مما يضعف الاستفادة العضلية.",
+        method: "خطة Progressive Overload واضحة مع مراجعة فيديوهات أدائك وتحديد فائض سعرات نظيف.",
+        track: "المتابعة الأونلاين الشاملة (Online Coaching)",
+        goal: "بناء عضلي وزيادة قوة",
+        label: "بناء كتلة عضلية"
+      },
+      shoulder: {
+        scan: "ZONE: SHOULDER & NECK",
+        code: "تأهيل مفصل الكتف",
+        tag: "حماية الأوتار",
+        title: "علاج آلام الكتف وتصحيح تقوّس الرقبة",
+        summary: "الكتف أكثر مفصل معرض للاختناق والالتهاب بسبب الجلوس المكتبي أو زوايا التمرين الخاطئة — تقوية الكفة المدورة تغيّر أداءك بالكامل.",
+        mistake: "تمرين ضغط الصدر والكتف بزوايا مفتوحة زائدة بدون تقوية عضلات لوح الكتف الخلفية.",
+        method: "إحماء علاجي موجه، تعديل زوايا التمارين، وتقوية تدريجية لاستعادة الثبات والمدى الحركي.",
+        track: "التأهيل الطبي الرياضي",
+        goal: "تأهيل إصابة أو ألم مفصل",
+        label: "تأهيل الكتف والرقبة"
+      },
+      knee: {
+        scan: "ZONE: KNEE & LOWER LIMB",
+        code: "تأهيل الركبة والأربطة",
+        tag: "ثبات وقوة",
+        title: "تقوية الركبة وتأهيل إصابات الملاعب",
+        summary: "سواء خشونة مبكرة، ألم صابونة الركبة، أو تأهيل بعد إصابة ملاعب — الحل في تقوية العضلات الداعمة للمفصل بزوايا مدروسة.",
+        mistake: "تجاهل ضعف عضلات الفخذ الخلفية والأرداف والاعتماد على الراحة التامة لشهور بدون تقوية.",
+        method: "تدرج علمي يبدأ بالثبات والتحكم المفصلي حتى العودة الآمنة للمشي والجري وتمارين الرجل.",
+        track: "التأهيل الطبي الرياضي",
+        goal: "تأهيل إصابة أو ألم مفصل",
+        label: "تأهيل وتقوية الركبة"
+      }
+    };
+
+    let activeZoneKey = "back";
+    function selectZone(key) {
+      activeZoneKey = key;
+      const z = ZONES[key];
+      document.querySelectorAll("[data-zone]").forEach((el) => {
+        const match = el.getAttribute("data-zone") === key;
+        el.classList.toggle("is-active", match);
+        if (el.classList.contains("hotspot-node")) {
+          const core = el.querySelector(".hotspot-core");
+          if (core) core.setAttribute("fill", match ? "#FF3B1D" : "#22D3EE");
+        }
+      });
+      document.getElementById("scanLabel").textContent = z.scan;
+      document.getElementById("diagCode").textContent = z.code;
+      document.getElementById("diagTag").textContent = z.tag;
+      document.getElementById("diagTitle").textContent = z.title;
+      document.getElementById("diagSummary").textContent = z.summary;
+      document.getElementById("diagMistake").textContent = z.mistake;
+      document.getElementById("diagMethod").textContent = z.method;
+    }
+
+    document.querySelectorAll("[data-zone]").forEach((el) => {
+      el.addEventListener("click", () => selectZone(el.getAttribute("data-zone")));
+      el.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          selectZone(el.getAttribute("data-zone"));
+        }
+      });
+    });
+
+    /* 3. Radial Telemetry Macro & Hydration Lab */
+    let labSex = "male";
+    let labGoal = "cut";
+    let labSummary = "";
+    const CIRC = 2 * Math.PI * 88; // ~552.92
+
+    const sWeight = document.getElementById("sWeight");
+    const sHeight = document.getElementById("sHeight");
+    const sAge = document.getElementById("sAge");
+
+    function updateLab() {
+      const wt = Number(sWeight.value);
+      const ht = Number(sHeight.value);
+      const age = Number(sAge.value);
+      document.getElementById("vWeight").textContent = wt;
+      document.getElementById("vHeight").textContent = ht;
+      document.getElementById("vAge").textContent = age;
+
+      const bmr = labSex === "male"
+        ? (10 * wt) + (6.25 * ht) - (5 * age) + 5
+        : (10 * wt) + (6.25 * ht) - (5 * age) - 161;
+      const tdee = bmr * 1.5;
+
+      let kcal = tdee;
+      let goalTxt = "تأهيل وثبات";
+      if (labGoal === "cut") { kcal = Math.max(1250, tdee - 450); goalTxt = "تنشيف دهون"; }
+      if (labGoal === "bulk") { kcal = tdee + 300; goalTxt = "بناء عضلي"; }
+      kcal = Math.round(kcal / 10) * 10;
+
+      const pG = Math.round(wt * (labGoal === "cut" ? 2.0 : 1.8));
+      const fG = Math.round((kcal * 0.25) / 9);
+      const cG = Math.max(60, Math.round((kcal - pG * 4 - fG * 9) / 4));
+      const waterL = (wt * 0.038).toFixed(1);
+
+      document.getElementById("outKcal").textContent = kcal;
+      document.getElementById("outP").textContent = `${pG} جم`;
+      document.getElementById("outC").textContent = `${cG} جم`;
+      document.getElementById("outF").textContent = `${fG} جم`;
+      document.getElementById("outW").textContent = `${waterL} لتر`;
+
+      const totalCal = pG * 4 + cG * 4 + fG * 9;
+      const pArc = (pG * 4 / totalCal) * CIRC;
+      const cArc = (cG * 4 / totalCal) * CIRC;
+      const fArc = CIRC - pArc - cArc;
+
+      document.getElementById("arcProtein").setAttribute("stroke-dasharray", `${pArc.toFixed(1)} ${CIRC.toFixed(1)}`);
+      document.getElementById("arcProtein").setAttribute("stroke-dashoffset", "0");
+      document.getElementById("arcCarbs").setAttribute("stroke-dasharray", `${cArc.toFixed(1)} ${CIRC.toFixed(1)}`);
+      document.getElementById("arcCarbs").setAttribute("stroke-dashoffset", (-pArc).toFixed(1));
+      document.getElementById("arcFats").setAttribute("stroke-dasharray", `${fArc.toFixed(1)} ${CIRC.toFixed(1)}`);
+      document.getElementById("arcFats").setAttribute("stroke-dashoffset", (-(pArc + cArc)).toFixed(1));
+
+      labSummary = `وزن ${wt} كجم، طول ${ht} سم، سن ${age} (${goalTxt}: ${kcal} سعر / ${pG} جم بروتين)`;
+    }
+
+    document.querySelectorAll("[data-sex]").forEach((b) => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll("[data-sex]").forEach((x) => x.classList.remove("is-active"));
+        b.classList.add("is-active");
+        labSex = b.getAttribute("data-sex");
+        updateLab();
+      });
+    });
+
+    document.querySelectorAll("[data-mgoal]").forEach((b) => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll("[data-mgoal]").forEach((x) => x.classList.remove("is-active"));
+        b.classList.add("is-active");
+        labGoal = b.getAttribute("data-mgoal");
+        updateLab();
+      });
+    });
+
+    [sWeight, sHeight, sAge].forEach((r) => r.addEventListener("input", updateLab));
+    updateLab();
+
+    /* 4. Expandable Cinema Spotlight Strips */
+    document.querySelectorAll(".track-head").forEach((head) => {
+      head.addEventListener("click", () => {
+        const strip = head.closest(".track-strip");
+        const wasOpen = strip.classList.contains("is-open");
+        document.querySelectorAll(".track-strip").forEach((s) => {
+          s.classList.remove("is-open");
+          s.querySelector(".track-head").setAttribute("aria-expanded", "false");
+        });
+        if (!wasOpen) {
+          strip.classList.add("is-open");
+          head.setAttribute("aria-expanded", "true");
+        }
+      });
+    });
+
+    /* 5. Scroll-Activated Spine Line + Quick Q&A Chips */
+    const spineWrap = document.getElementById("spineWrap");
+    const spineFill = document.getElementById("spineFill");
+    window.addEventListener("scroll", () => {
+      const rect = spineWrap.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const progress = Math.min(1, Math.max(0, (vh * 0.72 - rect.top) / rect.height));
+      spineFill.style.height = `${(progress * 100).toFixed(1)}%`;
+    }, { passive: true });
+
+    const QA_DATA = {
+      food: {
+        q: "هل الدايت مكلف أو فيه حرمان؟",
+        a: "النظام الغذائي بيتبني على الأكلات المتاحة في بيتك وميزانيتك اليومية مع بدائل مرنة للبروتين والكربوهيدرات عشان تلتزم بيه كأسلوب حياة مش أسبوعين وتزهق."
+      },
+      injury: {
+        q: "عندي إصابة قديمة في الظهر أو الركبة، ينفع أتمرن؟",
+        a: "أكيد، وده تحديداً مجال التأهيل الطبي الرياضي؛ بنختار زوايا وأحمال آمنة تقوّي العضلات الداعمة للمفصل وتقلل الألم بالتدريج بدل المنع الكامل."
+      },
+      home: {
+        q: "بتمرن في البيت بس بدون جيم، ينفع أشترك أونلاين؟",
+        a: "نعم، بنصمم جدول التمرين حسب المتاح عندك في البيت (وزن الجسم، أستك مقاومة، أو دمبلز) مع تدرج واضح في الصعوبة كل أسبوع."
+      },
+      pricing: {
+        q: "إزاي أعرف تفاصيل الباقات وأبدأ؟",
+        a: "كمّل الـ 3 خطوات السريعة في الاستمارة بالأسفل وهتبعت بياناتك مباشرة على واتساب كابتن محمد عجواني عشان يرشحلك الباقة الأنسب لحالتك."
+      }
+    };
+
+    document.querySelectorAll("[data-qa]").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll("[data-qa]").forEach((c) => c.classList.remove("is-active"));
+        chip.classList.add("is-active");
+        const item = QA_DATA[chip.getAttribute("data-qa")];
+        document.getElementById("qaQ").textContent = item.q;
+        document.getElementById("qaA").textContent = item.a;
+      });
+    });
+
+    /* 6. 3-Step Interactive Onboarding Wizard */
+    let selectedTrack = "المتابعة الأونلاين الشاملة (Online Coaching)";
+    let attachedContext = [];
+    const wizSyncPill = document.getElementById("wizSyncPill");
+    const wizGoal = document.getElementById("wizGoal");
+    const wizPlace = document.getElementById("wizPlace");
+    const wizName = document.getElementById("wizName");
+    const wizNote = document.getElementById("wizNote");
+    const liveWaPreview = document.getElementById("liveWaPreview");
+    const onboardSection = document.getElementById("onboard");
+
+    function goWizStep(step) {
+      [1, 2, 3].forEach((n) => {
+        document.getElementById(`wizStep${n}`).classList.toggle("is-active", n === step);
+        const bar = document.getElementById(`bar${n}`);
+        bar.classList.toggle("is-done", n < step);
+        bar.classList.toggle("is-active", n === step);
+      });
+      if (step === 3) updateWaPreview();
+    }
+
+    function selectWizTrack(trackName) {
+      selectedTrack = trackName;
+      document.querySelectorAll("[data-wtrack]").forEach((btn) => {
+        btn.classList.toggle("is-selected", btn.getAttribute("data-wtrack") === trackName);
+      });
+    }
+
+    function pushContext(label) {
+      attachedContext = attachedContext.filter((x) => !x.startsWith(label.split(":")[0]));
+      attachedContext.push(label);
+      wizSyncPill.textContent = `تم إرفاق بياناتك تلقائياً: ${attachedContext.join(" • ")}`;
+      wizSyncPill.classList.add("is-shown");
+    }
+
+    function buildFinalMessage() {
+      const name = wizName.value.trim() || "(الاسم)";
+      const note = wizNote.value.trim();
+      const lines = [
+        "السلام عليكم كابتن محمد عجواني، حابب أبدأ مع حضرتك:",
+        `• الاسم: ${name}`,
+        `• المسار: ${selectedTrack}`,
+        `• الهدف: ${wizGoal.value}`,
+        `• مكان التمرين: ${wizPlace.value}`
+      ];
+      attachedContext.forEach((c) => lines.push(`• ${c}`));
+      if (note) lines.push(`• ملاحظات: ${note}`);
+      return lines.join("\n");
+    }
+
+    function updateWaPreview() {
+      liveWaPreview.textContent = buildFinalMessage();
+    }
+
+    document.querySelectorAll("[data-wtrack]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectWizTrack(btn.getAttribute("data-wtrack"));
+      });
+    });
+
+    document.getElementById("nextTo2").addEventListener("click", () => goWizStep(2));
+    document.getElementById("backTo1").addEventListener("click", () => goWizStep(1));
+    document.getElementById("nextTo3").addEventListener("click", () => goWizStep(3));
+    document.getElementById("backTo2").addEventListener("click", () => goWizStep(2));
+    [wizName, wizNote, wizGoal, wizPlace].forEach((el) => {
+      el.addEventListener("input", updateWaPreview);
+      el.addEventListener("change", updateWaPreview);
+    });
+
+    document.getElementById("sendWizWa").addEventListener("click", () => {
+      if (!wizName.value.trim()) {
+        wizName.focus();
+        wizName.style.borderColor = "#FF3B1D";
+        return;
+      }
+      wizName.style.borderColor = "";
+      window.open(waLink(buildFinalMessage()), "_blank", "noopener,noreferrer");
+    });
+
+    /* ربط خريطة الجسم + مختبر السعرات + المسارات بالـ Wizard */
+    document.getElementById("useZoneBtn").addEventListener("click", () => {
+      const z = ZONES[activeZoneKey];
+      selectWizTrack(z.track);
+      wizGoal.value = z.goal;
+      pushContext(`تركيز المنطقة: ${z.label}`);
+      goWizStep(3);
+      onboardSection.scrollIntoView({ behavior: "smooth" });
+      setTimeout(() => wizName.focus(), 450);
+    });
+
+    document.getElementById("syncLabBtn").addEventListener("click", () => {
+      pushContext(`بيانات المختبر: ${labSummary}`);
+      if (labGoal === "cut") wizGoal.value = "تنشيف وحرق دهون";
+      if (labGoal === "bulk") wizGoal.value = "بناء عضلي وزيادة قوة";
+      if (labGoal === "recomp") wizGoal.value = "تأهيل إصابة أو ألم مفصل";
+      goWizStep(3);
+      onboardSection.scrollIntoView({ behavior: "smooth" });
+      setTimeout(() => wizName.focus(), 450);
+    });
+
+    document.querySelectorAll("[data-choose-track]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectWizTrack(btn.getAttribute("data-choose-track"));
+        goWizStep(2);
+        onboardSection.scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    /* إخفاء زر واتساب العائم عند الهيرو وعند الاستمارة */
+    const floatWa = document.getElementById("floatWa");
+    let heroVis = true, onboardVis = false;
+    function syncFloat() { floatWa.classList.toggle("is-hidden", heroVis || onboardVis); }
+    if ("IntersectionObserver" in window) {
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.target === heroSection) heroVis = e.isIntersecting;
+          if (e.target === onboardSection) onboardVis = e.isIntersecting;
+        });
+        syncFloat();
+      }, { threshold: 0.15 });
+      obs.observe(heroSection);
+      obs.observe(onboardSection);
+    } else {
+      floatWa.classList.remove("is-hidden");
+    }
+
+    /* Scroll Reveal */
+    const revEls = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window) {
+      const ro = new IntersectionObserver((entries, observer) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("is-visible");
+            observer.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revEls.forEach((el) => ro.observe(el));
+    } else {
+      revEls.forEach((el) => el.classList.add("is-visible"));
+    }
+  </script>
+</body>
+</html>
